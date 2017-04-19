@@ -62,7 +62,7 @@ String clearText = bussinessConditions.toString() ;
        "idNum": "421127************"  （可选）
 }
 ```
-然后，再把以上clearText的String格式的字符串，通过公钥进行RSA算法加密生成密文字符串，具体代码如下：（JDK1.8）
+然后，再把以上clearText的String格式的字符串，通过公钥进行RSA算法加密生成密文字符串，具体JAVA加密的代码如下：（JDK1.8）。若选择其他语言则查找到对应类似的例子。
 ```java
 	private static String encodeByPublicKey(String clearText, String key){	
 		try {
@@ -103,7 +103,7 @@ String clearText = bussinessConditions.toString() ;
        "idNum": "421127************"  （可选）
 }
 ```
-然后把该String字符串格式通过MD5加密算法，生成MD5密文，代码如下：             
+然后把该String字符串格式通过MD5加密算法，生成MD5密文，具体JAVA加密的代码如下：（JDK1.8）。若选择其他语言则查找到对应类似的例子。     
 （其中SoltKey 为开发者的`标识码`，由微蘑菇云平台创建用户的时候生成的唯一不重复的字码）
 ```java
 	private String encodeConditionToMD5(String conditionStr){
