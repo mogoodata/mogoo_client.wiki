@@ -136,5 +136,5 @@ URL ，请求方法，请求Body参数
 ## 各开发语言样例代码
 Java : https://github.com/WeishuData/weishu-client/tree/master/java/client                      
 Python : https://github.com/WeishuData/weishu-client/blob/master/python/weishu_client_http.py               
-PHP: 
+PHP: https://github.com/mogoodata/mogoo_client/blob/master/php/mogoo_client.php
 
