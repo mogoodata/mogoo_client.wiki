@@ -64,32 +64,32 @@ String clearText = bussinessConditions.toString() ;
 ```
 然后，再把以上clearText的String格式的字符串，通过公钥进行RSA算法加密生成密文字符串，具体JAVA加密的代码如下：（JDK1.8）。若选择其他语言则查找到对应类似的例子。
 ```java
-	private static String encodeByPublicKey(String clearText, String key){	
-		try {
-			byte[] keyBytes = Base64.getDecoder().decode(key);
-			X509EncodedKeySpec x509KeySpec = new X509EncodedKeySpec(keyBytes);
-			KeyFactory keyFactory = KeyFactory.getInstance("RSA");
-			Key publicKey = keyFactory.generatePublic(x509KeySpec);
-			Cipher cipher = Cipher.getInstance(keyFactory.getAlgorithm());
-			cipher.init(Cipher.ENCRYPT_MODE, publicKey);
+private static String encodeByPublicKey(String clearText, String key){	
+    try {
+        byte[] keyBytes = Base64.getDecoder().decode(key);
+        X509EncodedKeySpec x509KeySpec = new X509EncodedKeySpec(keyBytes);
+        KeyFactory keyFactory = KeyFactory.getInstance("RSA");
+        Key publicKey = keyFactory.generatePublic(x509KeySpec);
+        Cipher cipher = Cipher.getInstance(keyFactory.getAlgorithm());
+        cipher.init(Cipher.ENCRYPT_MODE, publicKey);
 			
-			byte[] encodeData = cipher.doFinal(clearText.getBytes("UTF-8"));
-			String ciphertext = Base64.getEncoder().encodeToString(encodeData);
+        byte[] encodeData = cipher.doFinal(clearText.getBytes("UTF-8"));
+        String ciphertext = Base64.getEncoder().encodeToString(encodeData);
 
-			System.out.println(ciphertext);	
-			return ciphertext;
-		} catch (NoSuchAlgorithmException 
-                         | InvalidKeySpecException 
-                         | NoSuchPaddingException 
-                         | InvalidKeyException 
-                         | IllegalBlockSizeException 
-                         | BadPaddingException 
-                         | UnsupportedEncodingException e) {
-		    e.printStackTrace();
-		    System.out.println("通过公钥队请求进行加密：失败！");
-		    return null;
-		}
-	}
+        System.out.println(ciphertext);	
+        return ciphertext;
+     } catch (NoSuchAlgorithmException 
+                  | InvalidKeySpecException 
+                  | NoSuchPaddingException 
+                  | InvalidKeyException 
+                  | IllegalBlockSizeException 
+                  | BadPaddingException 
+                  | UnsupportedEncodingException e) {
+        e.printStackTrace();
+        System.out.println("通过公钥队请求进行加密：失败！");
+        return null;
+     }
+}
 ```
 得到的最终结果String，即为该ciphertext的值
 
